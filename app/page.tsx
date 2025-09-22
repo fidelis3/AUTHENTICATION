@@ -18,7 +18,7 @@ export default function Home() {
             <p className="mt-4">Please sign in to continue.</p>
             
             <button
-              onClick={() => router.push("/Register")}
+              onClick={() => router.push("/register")}
               className="mt-6 rounded-md bg-blue-500 hover:bg-blue-900 px-4 py-2 text-white"
             >
               Sign Up

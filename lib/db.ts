@@ -1,12 +1,12 @@
 import mongoose from "mongoose";
 
-// Type for the cached mongoose connection
+
 interface MongooseCache {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
 }
 
-// Extend the global type to include mongoose
+
 declare global {
   var mongoose: MongooseCache | undefined;
 }
