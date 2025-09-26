@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { signIn, getSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 export default function SignInPage() {
@@ -28,7 +29,6 @@ export default function SignInPage() {
     setIsLoading(true);
     setError("");
 
-    
     if (!formData.email.trim()) {
       setError("Email is required");
       setIsLoading(false);
@@ -56,7 +56,6 @@ export default function SignInPage() {
       const data = await response.json();
 
       if (response.ok) {
-        
         router.push("/dashboard");
       } else {
         setError(data.message || "Invalid email or password");
@@ -72,15 +71,23 @@ export default function SignInPage() {
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
     setError("");
-
+    
     try {
-      // This would typically integrate with Google OAuth
-      // For now, we'll show a placeholder
-      setError("Google Sign-In integration coming soon!");
-      
-      // Example of what Google OAuth integration might look like:
-      // const response = await signIn('google', { callbackUrl: '/dashboard' });
-      
+      const result = await signIn("google", { 
+        callbackUrl: "/dashboard",
+        redirect: false 
+      });
+
+      if (result?.error) {
+        setError("Google Sign-In failed. Please try again.");
+        console.error("Google Sign-In error:", result.error);
+      } else if (result?.ok) {
+        // Wait for session to be established
+        const session = await getSession();
+        if (session) {
+          router.push("/dashboard");
+        }
+      }
     } catch (error) {
       setError("Google Sign-In failed. Please try again.");
       console.error("Google Sign-In error:", error);
@@ -173,7 +180,6 @@ export default function SignInPage() {
           )}
 
           <div className="space-y-4">
-        
             <button
               type="submit"
               disabled={isLoading}
@@ -192,7 +198,6 @@ export default function SignInPage() {
               )}
             </button>
 
-            
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-gray-300" />
@@ -202,7 +207,6 @@ export default function SignInPage() {
               </div>
             </div>
 
-    
             <button
               type="button"
               onClick={handleGoogleSignIn}
@@ -232,7 +236,6 @@ export default function SignInPage() {
           </div>
         </form>
 
-        
         <div className="text-center">
           <p className="text-sm text-gray-600">
             Protected by reCAPTCHA and subject to the{" "}

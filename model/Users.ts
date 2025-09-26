@@ -117,18 +117,18 @@ userSchema.methods.generatePasswordResetToken = function(): string {
   const resetToken = crypto.randomBytes(32).toString('hex');
   
   this.resetPasswordToken = crypto.createHash('sha256').update(resetToken).digest('hex');
-  this.resetPasswordExpires = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
+  this.resetPasswordExpires = new Date(Date.now() + 10 * 60 * 1000); 
   
   return resetToken;
 };
 
-// Method to generate email verification token
+
 userSchema.methods.generateEmailVerificationToken = function(): string {
   const crypto = require('crypto');
   const verificationToken = crypto.randomBytes(32).toString('hex');
   
   this.emailVerificationToken = crypto.createHash('sha256').update(verificationToken).digest('hex');
-  this.emailVerificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+  this.emailVerificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000); 
   
   return verificationToken;
 };
