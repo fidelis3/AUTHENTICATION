@@ -72,10 +72,10 @@ export default function PasswordResetPage() {
       <div className="max-w-md w-full space-y-8">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Reset your password
+              Reset your password
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
-            Enter your email address and we'll send you a link to reset your password.
+              Enter your email address and we&apos;ll send you a link to reset your password.
           </p>
         </div>
 
@@ -149,7 +149,7 @@ export default function PasswordResetPage() {
 
             <div className="space-y-4">
               <div className="text-center text-sm text-gray-600">
-                <p>Didn't receive the email?</p>
+                  <p>Didn&apos;t receive the email?</p>
                 <button
                   onClick={() => {
                     setIsSuccess(false);
@@ -179,7 +179,7 @@ export default function PasswordResetPage() {
         <div className="mt-8 border-t border-gray-200 pt-6">
           <div className="text-center text-sm text-gray-600">
             <h3 className="font-medium text-gray-900 mb-2">Need help?</h3>
-            <p>If you're having trouble accessing your account, please contact our support team.</p>
+              <p>If you&apos;re having trouble accessing your account, please contact our support team.</p>
             <a href="mailto:support@example.com" className="font-medium text-blue-600 hover:text-blue-500 mt-2 inline-block">
               Contact Support
             </a>
